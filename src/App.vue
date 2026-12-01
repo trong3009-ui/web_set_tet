@@ -1,11 +1,49 @@
-<script setup></script>
+<script setup>
+import TheHeader from './views/layouts/TheHeader.vue'
+import TheSidebar from './views/layouts/TheSidebar.vue'
+import TheContent from './views/layouts/TheContent.vue'
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div class="app-layout">
+    <!-- Header -->
+    <TheHeader />
+
+    <!-- Main layout -->
+    <div class="main-layout">
+      <!-- Sidebar -->
+      <TheSidebar />
+
+      <!-- Content -->
+      <TheContent />
+    </div>
+  </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+
+.app-layout {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+}
+
+.main-layout {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+  .main-layout {
+    flex-direction: column;
+  }
+}
+
+</style>
