@@ -1,18 +1,26 @@
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { computed } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 
-import { Wine, Coffee, CakeSlice, Candy, Nut, Gift, ArrowRight } from 'lucide-vue-next'
+import {
+  BottleWine,
+  Coffee,
+  CakeSlice,
+  Candy,
+  Nut,
+  Gift,
+  ArrowRight
+} from 'lucide-vue-next'
 
-const activeItem = ref('wine')
+const route = useRoute()
 
 const navItems = [
   {
     id: 'wine',
     title: 'Rượu',
     link: '/wine',
-    icon: Wine
+    icon: BottleWine
   },
   {
     id: 'coffee',
@@ -52,27 +60,28 @@ const navItems = [
   }
 ]
 
-const setActive = (id: string) => {
-  activeItem.value = id
-}
+const activeItem = computed(() => {
+  return route.path.split('/')[1]
+})
 </script>
 
 <template>
   <aside class="sidebar">
-    <!-- Danh mục -->
+
     <nav class="sidebar-menu">
+
       <RouterLink
         v-for="item in navItems"
         :key="item.id"
         :to="item.link"
         class="nav-item"
         :class="{ active: activeItem === item.id }"
-        @click="setActive(item.id)"
       >
         <component
           :is="item.icon"
-          :size="19"
+          :size="32"
           :stroke-width="2"
+          :color="activeItem === item.id ? '#fff' : '#c95353'"
           class="nav-icon"
         />
 
@@ -80,19 +89,15 @@ const setActive = (id: string) => {
           {{ item.title }}
         </span>
       </RouterLink>
+
     </nav>
 
-    <!-- Tự mix giỏ quà -->
     <RouterLink to="/mix" class="mix-button">
-      <Gift :size="24" :stroke-width="2" />
-
-      <span>
-        Tự mix<br />
-        giỏ quà
-      </span>
+      <Gift :size="24" :stroke-width="2" color="#fff" />
+      <span class="mix-button-text">Tự mix giỏ quà</span>
 
       <ArrowRight :size="17" />
-    </RouterLink>
+    </RouterLink> 
   </aside>
 </template>
 

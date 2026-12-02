@@ -2,6 +2,7 @@
 import TheHeader from './views/layouts/TheHeader.vue'
 import TheSidebar from './views/layouts/TheSidebar.vue'
 import TheContent from './views/layouts/TheContent.vue'
+
 </script>
 
 <template>
@@ -21,29 +22,5 @@ import TheContent from './views/layouts/TheContent.vue'
 </template>
 
 <style scoped>
-
-.app-layout {
-  width: 100%;
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: #fff;
-}
-
-.main-layout {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-
-/* Mobile */
-@media screen and (max-width: 768px) {
-  .main-layout {
-    flex-direction: column;
-  }
-}
-
+@import './css/main.css';
 </style>

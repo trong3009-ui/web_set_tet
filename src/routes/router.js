@@ -45,7 +45,7 @@ const routes = [
   {
     path: '/mix',
     name: 'GiftBuilder',
-    component: () => import('../views/web/GiftBuilder.vue')
+    component: () => import('../views/web/MixGift.vue')
   }
 ]
 
