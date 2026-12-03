@@ -1,6 +1,10 @@
-const getGiftImg = (fileName) => {
-  return new URL(`../assets/img/giftBasket/${fileName}`, import.meta.url).href;
-};
+import { getImg } from './commonImg.js'
+
+const wine = (file) => getImg('wine', file)
+const tea = (file) => getImg('tea', file)
+const coffee = (file) => getImg('coffee', file)
+const nuts = (file) => getImg('nuts', file)
+const giftBasket = (file) => getImg('giftBasket', file)
 
 export const catalogData = {
 
@@ -11,66 +15,102 @@ export const catalogData = {
       {
         key: 'type',
         label: 'Loại',
-        options: ['Vang đỏ', 'Vang trắng']
+        options: ['wine', 'juice', 'brandy']
       },
       {
         key: 'manufacturer',
         label: 'Nhà sản xuất',
-        options: ['Torres', 'Chateau']
+        options: ['Shiraz', 'Cabernet Sauvignon', 'Moscato', 'Brandy']
       },
       {
         key: 'origin',
         label: 'Xuất xứ',
-        options: ['Pháp', 'Chile', 'Ý']
+        options: ['Australia', 'Chile', 'Ý']
       }
     ],
 
     products: [
       {
         id: 1,
-        name: 'Feriano',
-        type: 'Vang đỏ',
-        manufacturer: 'Torres',
-        origin: 'Pháp',
-        price: 450000,
-        image: '/images/wine-1.png'
+        name: 'Welland Valley & Valley Barossa Shiraz',
+        type: 'wine',
+        manufacturer: 'Shiraz',
+        origin: 'Australia',
+        price: 1200000,
+        image: wine('anh_1.png')
       },
       {
         id: 2,
-        name: 'Feriano',
-        type: 'Vang đỏ',
-        manufacturer: 'Torres',
-        origin: 'Pháp',
+        name: 'Rượu vang Edwards T&S Shiraz Cabernet Sauvignon',
+        type: 'wine',
+        manufacturer: 'Cabernet Sauvignon',
+        origin: 'Australia',
         price: 450000,
-        image: '/images/wine-1.png'
+        image: wine('anh_8.png')
       },
       {
         id: 3,
-        name: 'Feriano',
-        type: 'Vang đỏ',
-        manufacturer: 'Torres',
-        origin: 'Pháp',
+        name: 'Rượu vang đỏ T&S Estate Shiraz',
+        type: 'wine',
+        manufacturer: 'Shiraz',
+        origin: 'Australia',
         price: 450000,
-        image: '/images/wine-1.png'
+        image: wine('anh_9.png')
       },
       {
         id: 4,
-        name: 'Feriano',
-        type: 'Vang đỏ',
-        manufacturer: 'Torres',
-        origin: 'Pháp',
+        name: 'Rượu vang Moscato',
+        type: 'wine',
+        manufacturer: 'Moscato',
+        origin: 'Australia',
         price: 450000,
-        image: '/images/wine-1.png'
+        image: wine('anh_11.png')
       },
       {
         id: 5,
-        name: 'Feriano',
-        type: 'Vang đỏ',
-        manufacturer: 'Torres',
-        origin: 'Pháp',
+        name: 'B shot Old Hands Shiraz NV',
+        type: 'wine',
+        manufacturer: 'Shiraz',
+        origin: 'Australia',
         price: 450000,
-        image: '/images/wine-1.png'
-      }
+        image: wine('B-Shot-Old-Hands-Shiraz-NV.png')
+      },
+      {
+        id: 6,
+        name: 'B Shot Valley Valley Shiraz NV',
+        type: 'wine',
+        manufacturer: 'Shiraz',
+        origin: 'Australia',
+        price: 450000,
+        image: wine('B-Shot-Valley-Valley-Shiraz-NV.png')
+      },
+      {
+        id: 7,
+        name: 'Black bottle Classic Brandy',
+        type: 'wine',
+        manufacturer: 'Brandy',
+        origin: 'Australia',
+        price: 450000,
+        image: wine('Black-Bottle-Classic-Brandy.png')
+      },
+      {
+        id: 8,
+        name: 'Elegan South Australia 2020 back',
+        type: 'wine',
+        manufacturer: 'Brandy',
+        origin: 'Australia',
+        price: 450000,
+        image: wine('Elegan-South-Australia-2020-back.png')
+      },
+      {
+        id: 9,
+        name: 'Vang Black Bottle VSAB Brandy',
+        type: 'wine',
+        manufacturer: 'Brandy',
+        origin: 'Australia',
+        price: 450000,
+        image: wine('Vang-Black-Bottle-VSAB-Brandy.png')
+      },
     ]
   },
 
@@ -209,7 +249,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('hong_may_nhu_y.png')
+                image: giftBasket('hong_may_nhu_y.png')
             },
             {
                 id: 702,
@@ -217,7 +257,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('hong_ngoc_vien_xuan.png')
+                image: giftBasket('hong_ngoc_vien_xuan.png')
             },
             {
                 id: 703,
@@ -225,7 +265,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('hong_may_vien_man.png')
+                image: giftBasket('hong_may_vien_man.png')
             },
             {
                 id: 704,
@@ -233,7 +273,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('hong_hoa_xuan_y.png')
+                image: giftBasket('hong_hoa_xuan_y.png')
             },
             {
                 id: 705,
@@ -241,7 +281,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('song_duong_hong_phuc.png')
+                image: giftBasket('song_duong_hong_phuc.png')
             },
             {
                 id: 706,
@@ -249,7 +289,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('xac_xuan_hoi_phuc.png')
+                image: giftBasket('xac_xuan_hoi_phuc.png')
             },
             {
                 id: 707,
@@ -257,7 +297,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('hong_lam_van_phuc.png')
+                image: giftBasket('hong_lam_van_phuc.png')
             },
             {
                 id: 708,
@@ -265,15 +305,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('hoang_lam_doan_vien.png')
-            },
-            {
-                id: 709,
-                name: 'Ngọc kim lam phúc',
-                type: 'Giỏ quà vuông',
-                origin: 'Việt Nam',
-                price: 350000,
-                image: getGiftImg('ngoc_kim_lam_phuc.png')
+                image: giftBasket('hoang_lam_doan_vien.png')
             },
             {
                 id: 710,
@@ -281,7 +313,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('xuan_sum_vay.png')
+                image: giftBasket('xuan_sum_vay.png')
             },
             {
                 id: 711,
@@ -289,7 +321,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('chao_xuan.png')
+                image: giftBasket('chao_xuan.png')
             },
             {
                 id: 712,
@@ -297,7 +329,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('xuan_an_khang.png')
+                image: giftBasket('xuan_an_khang.png')
             },
             {
                 id: 713,
@@ -305,7 +337,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('xuan_phat_tai.png')
+                image: giftBasket('xuan_phat_tai.png')
             },
             {
                 id: 714,
@@ -313,15 +345,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('xuan_binh_an.png')
-            },
-            {
-                id: 715,
-                name: 'Xuân sắc',
-                type: 'Giỏ quà vuông',
-                origin: 'Việt Nam',
-                price: 350000,
-                image: getGiftImg('xuan_sac.png')
+                image: giftBasket('xuan_binh_an.png')
             },
             {
                 id: 716,
@@ -329,7 +353,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('xuan_hong_phat.png')
+                image: giftBasket('xuan_hong_phat.png')
             },
             {
                 id: 717,
@@ -337,7 +361,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('xuan_phu_quy.png')
+                image: giftBasket('xuan_phu_quy.png')
             },
             {
                 id: 718,
@@ -345,7 +369,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('xuan_cat_tuong.png')
+                image: giftBasket('xuan_cat_tuong.png')
             },
             {
                 id: 719,
@@ -353,7 +377,7 @@ export const catalogData = {
                 type: 'Giỏ quà vuông',
                 origin: 'Việt Nam',
                 price: 350000,
-                image: getGiftImg('xuan_tai_loc.png')
+                image: giftBasket('xuan_tai_loc.png')
             },
         ]
     },

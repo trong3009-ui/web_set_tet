@@ -2,7 +2,6 @@
 import TheHeader from './views/layouts/TheHeader.vue'
 import TheSidebar from './views/layouts/TheSidebar.vue'
 import TheContent from './views/layouts/TheContent.vue'
-
 </script>
 
 <template>
